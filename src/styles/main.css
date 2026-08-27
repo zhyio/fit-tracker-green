@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mint-primary: #10b981;
+  --mint-glow: #34d399;
+  --mint-bg-start: #f0fdf4;
+  --mint-bg-end: #ecfdf5;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* 浅绿毛玻璃特效 */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(167, 243, 208, 0.6);
+  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.12);
+}
+
+.glass-panel-glow {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(52, 211, 153, 0.8);
+  box-shadow: 0 12px 36px -8px rgba(16, 185, 129, 0.22);
+}
+
+.glass-dropdown {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(167, 243, 208, 0.8);
+}
+
+/* 霓虹翡翠绿微光按钮 */
+.btn-mint-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-mint-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.55);
+}
+
+.btn-mint-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-mint-subtle {
+  background: rgba(220, 252, 231, 0.8);
+  color: #065f46;
+  border: 1px solid rgba(167, 243, 208, 0.9);
+  transition: all 0.2s ease;
+}
+
+.btn-mint-subtle:hover {
+  background: rgba(187, 247, 208, 0.95);
+  color: #047857;
+  transform: translateY(-1px);
+}
+
+/* 呼吸光环动画 */
+@keyframes mintPulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(52, 211, 153, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+.pulse-ring {
+  animation: mintPulseRing 2.5s infinite;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(240, 253, 244, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(110, 231, 183, 0.7);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.9);
+}
